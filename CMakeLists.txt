@@ -13,7 +13,7 @@ add_executable(${PROJECT_NAME}
   "${CMAKE_SOURCE_DIR}/lib/ghost_convert.cpp"
 )
 
-target_link_libraries(${PROJECT_NAME}
+target_link_libraries(${PROJECT_NAME} PRIVATE
   ghost_convert
   lib
 )
@@ -37,6 +37,16 @@ target_link_options(${PROJECT_NAME}
     -fsanitize=leak
     -fsanitize=undefined
 )
+
+if(BUILD_NLOHMANN_JSON)
+  message("building nlohmann_json")
+  include("${CMAKE_SOURCE_DIR}/cmake/deps/nlohmann_json.cmake")
+  target_link_libraries(${PROJECT_NAME} PRIVATE
+    nlohmann_json::nlohmann_json
+    lib
+    ghost_convert
+  )
+endif()
 
 if(BUILD_GTEST)
   add_executable(ghost-convert-test
