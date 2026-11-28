@@ -7,17 +7,8 @@ vars:
 
 tasks:
   build:
-    cmd: cmake -GNinja . -B build {{.CLI_ARGS}}
-
-  build:compile:
     cmds:
-      - task: build
-      - task: compile
-
-  compile:
-    cmds:
-      - ninja -C build
-      - sudo cp -rvf ./bin/{{.EXECUTABLE}} /usr/local/bin/{{.EXECUTABLE}}
+      - xmake build
     sources:
       - lib/**/*
     generates:
@@ -27,20 +18,18 @@ tasks:
       - test -f ./bin/{{.EXECUTABLE}}
       - test -f ./bin/{{.EXECUTABLE}}-test
 
-  compile:run:
+  build:run:
     cmds:
-      - task: compile
-      - "{{.EXECUTABLE}} {{.CLI_ARGS}}"
+      - task: build
+      - ./bin/{{.EXECUTABLE}} {{.CLI_ARGS}}
 
   test:
     cmds:
-      - task: compile
+      - task: build
       - ./bin/{{.EXECUTABLE}}-test {{.CLI_ARGS}}
 
   test:watch:
-    cmd: watchexec -r -c -e cpp,hpp,txt,cmake -- task test -- {{.CLI_ARGS}}
+    cmd: watchexec -r -c -e cpp,hpp,lua -- task test -- {{.CLI_ARGS}}
 
   cleanup:
-    cmds:
-      - rm -rvf build
-      - rm -rvf bin
+    cmd: xmake clean
