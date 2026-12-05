@@ -2,11 +2,17 @@
 #define CLI_HPP
 
 #include "ghost_convert/file_finder/file_finder.hpp"
+#include "ghost_convert/file_reader.hpp"
+#include "ghost_convert/file_writer.hpp"
+#include "ghost_convert/json_to_text/json_to_text.hpp"
 #include <print>
 #include <sstream>
 #include <string_view>
 
+using GhostConvert::DataConverter::JsonToText;
 using GhostConvert::Utility::FileFinder;
+using GhostConvert::Utility::FileReader;
+using GhostConvert::Utility::FileWriter;
 
 namespace GhostConvert::Core {
 
@@ -64,13 +70,28 @@ struct Cli {
       }
     }
 
+    static auto from_x_to_y(std::string_view from, std::string_view to) {
+
+      const auto &src_path =
+          from.substr(from.find("--from=") + std::string_view("--from=").length());
+
+      const auto &dest_path =
+          to.substr(to.find("--to=") + std::string_view("--to=").length());
+
+      FileReader file_reader;
+      FileWriter file_writer;
+
+      JsonToText::convert(file_reader, file_writer, src_path, dest_path);
+    }
+
     static auto print_usage() -> void {
       std::println("Usage: ghost-convert [options] <command>");
       std::println();
       std::println("Options:");
-      std::println("  {}\t\t\t{}", "--name", "Name of the file to find");
-      std::println("  {}\t\t\t{}", "--path", "Path of the directory");
-      std::println("  {}\t\t{}", "--case-sensitive", "Case sensitivity");
+      std::println("  {}", "--name");
+      std::println("  {}", "--path");
+      std::println("  {}", "--case-sensitive");
+      std::println("  {}={} {}={}", "--from", "[file_path]", "--to", "[file_path]");
     }
 };
 } // namespace GhostConvert::Core
