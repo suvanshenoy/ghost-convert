@@ -7,22 +7,19 @@
 #include <nlohmann/json.hpp>
 #include <nlohmann/json_fwd.hpp>
 
-using GhostConvert::Utility::FileReader;
-using GhostConvert::Utility::FileWriter;
+using ghost_convert::utility::file_reader;
+using ghost_convert::utility::file_writer;
 using nlohmann::json;
 
-namespace GhostConvert::DataConverter {
+namespace ghost_convert::data_converter {
 
-struct JsonToText {
-    static void convert(FileReader &file_reader,
-                        FileWriter &file_writer,
+struct json_to_text {
+
+    static void convert(file_reader &file_reader,
+                        file_writer &file_writer,
                         const std::filesystem::path &json_file_path,
-                        const std::filesystem::path &text_file_path) {
-      auto result = FileReader::read(file_reader, json_file_path);
-      json data = json::parse(result);
-      FileWriter::write(file_writer, data, text_file_path);
-    }
+                        const std::filesystem::path &text_file_path);
 };
 
-} // namespace GhostConvert::DataConverter
+} // namespace ghost_convert::data_converter
 #endif
