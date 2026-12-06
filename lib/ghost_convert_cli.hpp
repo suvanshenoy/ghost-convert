@@ -5,11 +5,13 @@
 #include "ghost_convert/file_reader.hpp"
 #include "ghost_convert/file_writer.hpp"
 #include "ghost_convert/json_to_text/json_to_text.hpp"
+#include "ghost_convert/pdf_to_text/pdf_to_text.hpp"
 #include <print>
 #include <sstream>
 #include <string_view>
 
 using GhostConvert::DataConverter::JsonToText;
+using GhostConvert::DocumentConverter::PdfToText;
 using GhostConvert::Utility::FileFinder;
 using GhostConvert::Utility::FileReader;
 using GhostConvert::Utility::FileWriter;
@@ -82,6 +84,11 @@ struct Cli {
       FileWriter file_writer;
 
       JsonToText::convert(file_reader, file_writer, src_path, dest_path);
+    }
+
+    static auto extract_from_pdf() {
+      PdfToText pdf_to_text;
+      PdfToText::extract(pdf_to_text);
     }
 
     static auto print_usage() -> void {
