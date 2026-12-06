@@ -9,14 +9,16 @@
 
 using nlohmann::json;
 
-namespace GhostConvert::Utility {
-struct FileWriter {
+namespace ghost_convert::utility {
+
+struct file_writer {
   private:
     std::ofstream file;
 
   public:
-    static auto
-    write(FileWriter &file_writer, json data, const std::filesystem::path &path) -> void {
+    static auto write(file_writer &file_writer,
+                      json data,
+                      const std::filesystem::path &path) -> void {
       file_writer.file.open(path);
 
       if (file_writer.file.is_open()) {
@@ -28,7 +30,8 @@ struct FileWriter {
       }
     }
 
-    ~FileWriter() { this->file.close(); }
+    ~file_writer() { this->file.close(); }
 };
-} // namespace GhostConvert::Utility
+
+} // namespace ghost_convert::utility
 #endif

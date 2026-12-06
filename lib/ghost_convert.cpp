@@ -4,7 +4,7 @@
 #include <string_view>
 #include <vector>
 
-using GhostConvert::Core::Cli;
+using ghost_convert::core::cli;
 
 auto main(int argc, char **argv) -> int {
   const auto &args = std::span(argv, std::size_t(argc));
@@ -36,14 +36,14 @@ auto main(int argc, char **argv) -> int {
   };
 
   if (check_if_arg_exist("--extension")) {
-    Cli::list_files_by_extension(v_args.at(0), v_args.at(1));
+    cli::list_files_by_extension(v_args.at(0), v_args.at(1));
   } else if (check_if_arg_exist("--name")) {
-    Cli::list_files_by_name(v_args.at(0), v_args.at(1), v_args.at(3));
+    cli::list_files_by_name(v_args.at(0), v_args.at(1), v_args.at(3));
   } else if (check_if_arg_exist("--from")) {
-    Cli::from_x_to_y(v_args.at(0), v_args.at(1));
+    cli::from_x_to_y(v_args.at(0), v_args.at(1));
   } else if (check_if_arg_exist("--pdf-to-text")) {
-    Cli::extract_from_pdf();
+    cli::extract_from_pdf();
   } else {
-    Cli::print_usage();
+    cli::print_usage();
   }
 }

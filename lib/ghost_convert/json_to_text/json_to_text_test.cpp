@@ -1,13 +1,13 @@
 #include "json_to_text.hpp"
 #include <gtest/gtest.h>
 
-using GhostConvert::DataConverter::JsonToText;
-using GhostConvert::Utility::FileReader;
-using GhostConvert::Utility::FileWriter;
+using ghost_convert::data_converter::json_to_text;
+using ghost_convert::utility::file_reader;
+using ghost_convert::utility::file_writer;
 
-TEST(JsonToText, convert) {
-  FileReader file_reader;
-  FileWriter file_writer;
-  JsonToText::convert(
+TEST(json_to_text, convert) {
+  file_reader file_reader;
+  file_writer file_writer;
+  json_to_text::convert(
       file_reader, file_writer, "/home/hp/session.json", "/home/hp/session.txt");
 }

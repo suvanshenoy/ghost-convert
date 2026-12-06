@@ -6,16 +6,17 @@
 #include <memory>
 #include <print>
 
-namespace GhostConvert::DocumentConverter {
+namespace ghost_convert::document_converter {
 
-struct PdfToText {
+struct pdf_to_text {
   private:
     std::unique_ptr<poppler::document> doc;
+
     auto load_from_file(const std::filesystem::path &file_path)
         -> std::unique_ptr<poppler::document>;
 
   public:
-    static auto extract(PdfToText &pdf_to_text) -> void {
+    static auto extract(pdf_to_text &pdf_to_text) -> void {
       pdf_to_text.doc = pdf_to_text.load_from_file(
           "/home/hp/Downloads/diagnostics-15-02040-v2 (1).pdf");
       auto pages = pdf_to_text.doc->pages();
@@ -24,5 +25,5 @@ struct PdfToText {
     }
 };
 
-} // namespace GhostConvert::DocumentConverter
+} // namespace ghost_convert::document_converter
 #endif

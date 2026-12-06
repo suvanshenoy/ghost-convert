@@ -3,7 +3,7 @@
 
 #include <cstdint>
 
-namespace GhostConvert::Error {
-enum struct PathError : std::uint8_t { NotFound, NotDirectory };
+namespace ghost_convert::error {
+enum struct path_error : std::uint8_t { not_found, not_directory };
 }
 #endif

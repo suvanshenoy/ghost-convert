@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-using GhostConvert::Utility::FileFinder;
+using ghost_convert::utility::file_finder;
 
 namespace {
 auto mock_file_finder(std::vector<std::string> mock_files)
@@ -36,25 +36,25 @@ auto mock_file_finder(std::vector<std::string> mock_files)
 }
 } // namespace
 
-TEST(FileFinder, search_by_extension) {
+TEST(file_finder, search_by_extension) {
   auto res = mock_file_finder(std::vector<std::string>{});
-  FileFinder file_finder(res.first);
-  const auto &search_by_extension = FileFinder::search_by_extension(file_finder, "pdf");
+  file_finder file_finder(res.first);
+  const auto &search_by_extension = file_finder::search_by_extension(file_finder, "pdf");
 
   if (!search_by_extension.has_value()) {
-    FileFinder::handle_error(search_by_extension);
+    file_finder::handle_error(search_by_extension);
   } else {
     ASSERT_EQ(search_by_extension.value(), std::vector<std::string>{res.second});
   }
 }
 
-TEST(FileFinder, search_by_name) {
+TEST(file_finder, search_by_name) {
   auto res = mock_file_finder(std::vector<std::string>{});
-  FileFinder file_finder(res.first);
-  const auto &search_by_name = FileFinder::search_by_name(file_finder, "foo1", true);
+  file_finder file_finder(res.first);
+  const auto &search_by_name = file_finder::search_by_name(file_finder, "foo1", true);
 
   if (!search_by_name.has_value()) {
-    FileFinder::handle_error(search_by_name);
+    file_finder::handle_error(search_by_name);
   } else {
     res.second.pop_back();
     ASSERT_EQ(search_by_name.value(), std::vector<std::string>{res.second});

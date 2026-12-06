@@ -5,13 +5,14 @@
 #include <fstream>
 #include <string>
 
-namespace GhostConvert::Utility {
-struct FileReader {
+namespace ghost_convert::utility {
+
+struct file_reader {
   private:
     std::ifstream file;
 
   public:
-    static auto read(FileReader &file_reader, const std::filesystem::path &path)
+    static auto read(file_reader &file_reader, const std::filesystem::path &path)
         -> std::string {
       file_reader.file.open(path);
       std::stringstream stream;
@@ -19,7 +20,8 @@ struct FileReader {
       return stream.str();
     }
 
-    ~FileReader() { this->file.close(); }
+    ~file_reader() { this->file.close(); }
 };
-} // namespace GhostConvert::Utility
+
+} // namespace ghost_convert::utility
 #endif
